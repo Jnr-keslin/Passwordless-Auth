@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/">&larr; back</a></p>
+<h1>Weak magic-link demo</h1>
+<div class="card warn">
+  <p>Intentionally missing: cryptographically random tokens, expiry, single-use enforcement, rate limiting, origin binding. See <code>app/weak_routes.py</code>.</p>
+  <label for="username">Username</label>
+  <input id="username" placeholder="e.g. kwame" />
+  <button onclick="requestLink()">Request magic link</button>
+</div>
+
+<pre id="status"></pre>
+
+<script>
+  function log(msg) {
+    document.getElementById("status").textContent += msg + "\n";
+  }
+
+  async function requestLink() {
+    const username = document.getElementById("username").value.trim();
+    if (!username) return alert("enter a username");
+    const res = await fetch("/weak/request-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username }),
+    });
+    const data = await res.json();
+    log("Server 'sent' this link (simulating email): " + data.magic_link);
+    log("Try it: " + window.location.origin + data.magic_link);
+    log("Try replaying it multiple times, or guessing nearby 6-digit tokens -- both work, that's the point.");
+  }
+</script>
+{% endblock %}

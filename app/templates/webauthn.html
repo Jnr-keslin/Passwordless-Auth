@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/">&larr; back</a></p>
+<h1>WebAuthn / FIDO2 passwordless demo</h1>
+
+<div class="card">
+  <label for="username">Username</label>
+  <input id="username" placeholder="e.g. kwame" />
+  <button onclick="onRegister()">Register new passkey</button>
+  <button onclick="onLogin()">Login with passkey</button>
+</div>
+
+<pre id="status"></pre>
+
+<script src="/static/webauthn-client.js"></script>
+<script>
+  function onRegister() {
+    const username = document.getElementById("username").value.trim();
+    if (!username) return alert("enter a username");
+    registerPasskey(username).catch((e) => log("ERROR: " + e.message));
+  }
+  function onLogin() {
+    const username = document.getElementById("username").value.trim();
+    if (!username) return alert("enter a username");
+    loginPasskey(username).catch((e) => log("ERROR: " + e.message));
+  }
+</script>
+{% endblock %}

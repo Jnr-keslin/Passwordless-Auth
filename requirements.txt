@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+webauthn
+jinja2
+python-multipart
+itsdangerous

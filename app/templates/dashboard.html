@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+{% if user %}
+  <div class="card">
+    <p>Logged in as <strong>{{ user }}</strong></p>
+    <p>Authenticated via: <strong>{{ method }}</strong></p>
+  </div>
+  <button onclick="fetch('/logout', {method: 'POST'}).then(() => location.href='/')">Log out</button>
+{% else %}
+  <p>Not logged in. <a href="/">Go back</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Stemi Passwordless Demo{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    input { padding: 8px; font-size: 1rem; width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+    button { padding: 8px 16px; font-size: 1rem; cursor: pointer; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .warn { background: #fff4e5; border-color: #f0b429; }
+    #status { white-space: pre-wrap; font-family: monospace; font-size: 0.85rem; background: #f5f5f5; padding: 8px; border-radius: 4px; }
+    a.button-link { display: inline-block; text-decoration: none; }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Stemi Security Portal — Passwordless Auth Demo</h1>
+<p>Two implementations to compare for the security evaluation:</p>
+
+<div class="card">
+  <h2>1. WebAuthn / FIDO2 (secure)</h2>
+  <p>Passkey-based login using a platform authenticator (Windows Hello, Touch ID, security key). No shared secret is ever transmitted or stored.</p>
+  <a class="button-link" href="/webauthn-demo"><button>Try WebAuthn demo</button></a>
+</div>
+
+<div class="card warn">
+  <h2>2. Magic link (deliberately weak)</h2>
+  <p>A naive passwordless email-link flow with the controls a real implementation needs left out on purpose — see <code>app/weak_routes.py</code> for the annotated list. Use this to demonstrate the attacks in your report.</p>
+  <a class="button-link" href="/weak-demo"><button>Try weak demo</button></a>
+</div>
+{% endblock %}
